@@ -1,0 +1,158 @@
+# MSI Katana 15 B12VFK — Thermal Paste Replacement
+
+Repaste log for the MSI Katana 15 B12VFK, replacing the factory thermal
+compound with **Honeywell PTM7950** (phase-change pad) on the CPU and GPU
+dies, and **UPSIREN U6 PRO** thermal paste on the MOSFETs (VRM).
+
+> **Note:** alongside the repaste, this log also covers the [BIOS](#bios-customization)
+> and [MSI Center](#msi-center-configuration) tuning done on top of it
+> (custom TDP/power limits, VMD disabled, Extreme Performance scenario,
+> and a custom fan curve) — worth keeping in mind when comparing the
+> before/after results below, since they aren't from the repaste alone.
+
+## Materials
+
+| Component | Stock | Replacement |
+|---|---|---|
+| CPU die | Factory paste | Honeywell PTM7950 (phase-change pad) |
+| GPU die | Factory paste | Honeywell PTM7950 (phase-change pad) |
+| MOSFETs / VRM | Factory 1mm thermal pad | UPSIREN U6 PRO |
+
+Honeywell PTM7950 was chosen for the CPU/GPU because it's a phase-change
+material rather than a liquid paste — it softens and re-flows at operating
+temperature, doesn't pump out or dry up over time, and holds up well under
+the sustained high power density typical of thin laptop chassis. UPSIREN U6
+PRO was used on the MOSFETs as a conventional high-performance paste.
+
+## Process (overview)
+
+1. Powered down the laptop, disconnected the charger, and removed the
+   battery connector.
+2. Removed the bottom panel screws and pried off the chassis cover.
+3. Removed the heatsink/heat-pipe assembly covering the CPU, GPU, and VRM.
+4. Cleaned off the old thermal paste from the CPU and GPU dies, peeled off
+   the factory 1mm thermal pads from the MOSFETs, and cleaned the
+   corresponding contact points on the heatsink using isopropyl alcohol.
+5. Applied Honeywell PTM7950 pads to the CPU and GPU dies, and UPSIREN U6
+   PRO paste to the MOSFETs.
+6. Reassembled the heatsink, torqued screws in the manufacturer's
+   recommended star/diagonal pattern, and reassembled the chassis.
+7. Let the system idle briefly before load-testing, to give the PTM7950
+   pads time to reach and soften at operating temperature.
+
+![Bare board mid-repaste — PTM7950 applied to the CPU and GPU dies, stock pink thermal pads still in place on the MOSFET/VRM areas before being replaced with UPSIREN U6 PRO](repaste.jpg)
+
+## Testing
+
+Two workloads were used to compare before and after results:
+
+- **AIDA64 System Stability Test** — CPU + FPU + cache + system memory
+  stress, run on AC power.
+- **Counter-Strike 2** — in-game VProf performance report on the `dust2`
+  benchmark map (`cs2_*.png`).
+- **3DMark** — benchmark run (`result_*.3dmark-result`).
+
+### AIDA64 Stability Test
+
+| | Before (stock paste, 24°C ambient) | After (PTM7950/U6 PRO, 25.5°C ambient) |
+|---|---|---|
+| Duration | ~20 min | ~30 min |
+| CPU max temp | 81°C | 68°C |
+| CPU avg temp | 75.2°C | 64.2°C |
+| CPU throttling | Up to 1% — **"Overheating Detected"** | 0% |
+| CPU package power (avg) | 35.19 W | 35.04 W |
+
+Despite a longer test duration and higher ambient temperature, the
+post-repaste run ran **13°C cooler at peak** and **11°C cooler on average**,
+with throttling eliminated entirely. Fan noise was also noticeably lower
+after the repaste, both at idle and under sustained high CPU load — lower
+die temperatures meant the fan curve no longer needed to ramp as
+aggressively to keep up.
+
+| Before | After |
+|---|---|
+| ![AIDA64 stability test, stock paste — unified graph](stabilitytest_before_24C.png) | ![AIDA64 stability test, after repaste — unified graph](stabilitytest_after_25,5C.png) |
+| ![AIDA64 stability test, stock paste — statistics](stabilitytest2_before_24C.png) | ![AIDA64 stability test, after repaste — statistics](stabilitytest_after2_25,5C.png) |
+
+### Counter-Strike 2 (dust2 benchmark, in-game FPS)
+
+| | Before | After |
+|---|---|---|
+| Avg FPS | 361.5 | 365.6 |
+| 1% low FPS | 147.1 | 153.4 |
+
+Average FPS improved modestly (~1%), with a more noticeable gain in the 1%
+low (~4%), consistent with reduced thermal throttling.
+
+| Before | After |
+|---|---|
+| ![CS2 VProf performance report, stock paste](cs2_before.png) | ![CS2 VProf performance report, after repaste](cs2_after.png) |
+
+### 3DMark
+
+Raw results captured in [`result_before_24,5C.3dmark-result`](result_before_24,5C.3dmark-result)
+(before) and [`result_after_25,5C.3dmark-result`](result_after_25,5C.3dmark-result)
+(after).
+
+## Files in this repo
+
+- `repaste.jpg` — bare board during the repaste.
+- `stabilitytest_before_24C.png`, `stabilitytest2_before_24C.png` — AIDA64
+  stability test, stock paste.
+- `stabilitytest_after_25,5C.png`, `stabilitytest_after2_25,5C.png` — AIDA64
+  stability test, after repaste.
+- `cs2_before.png`, `cs2_after.png` — CS2 VProf performance reports.
+- `result_before_24,5C.3dmark-result`, `result_after_25,5C.3dmark-result` —
+  3DMark result files.
+
+## BIOS customization
+
+BIOS version: `E1585IMS.31.A`
+
+The BIOS ships with most advanced menus hidden. To unlock them, hold
+**Right Shift + Right Ctrl + Left Alt + F2** at the MSI splash screen
+during boot.
+
+With the hidden menus unlocked, the following settings were changed:
+
+**`Advanced\Power & Performance\CPU - Power Management Control\Config TDP Configuration`**
+
+| Setting | Value |
+|---|---|
+| Config TDP Configuration | Custom Settings Nominal |
+| Power Limit 1 | 35000 |
+| Power Limit 2 | 40000 |
+
+**`Advanced\Power & Performance\CPU - Power Management Control`**
+
+| Setting | Value |
+|---|---|
+| Power Limit 4 Override | Disabled |
+
+**`Advanced\System Agent (SA) Configuration\VMD setup menu`**
+
+| Setting | Value |
+|---|---|
+| Enable VMD controller | Disabled |
+
+## MSI Center configuration
+
+Alongside the BIOS changes, MSI Center was set up as follows:
+
+- **User Scenario**: `Extreme Performance`
+- **GPU Switch**: `Discrete Graphics Mode`
+- **Fan Speed**: `Advanced` custom fan curve (Fan 1 / Fan 2), tuned to ramp
+  up sooner than the default `Auto` curve.
+
+![MSI Center — Features, User Scenario set to Extreme Performance with Discrete Graphics Mode](msi_center_settings.png)
+
+![MSI Center — Advanced Settings, custom Fan 1/Fan 2 speed curves](msi_center_fans.png)
+
+## Conclusion
+
+Replacing the factory thermal compound with Honeywell PTM7950 on the
+CPU/GPU and UPSIREN U6 PRO on the MOSFETs meaningfully reduced sustained
+CPU temperatures and eliminated thermal throttling under stress, with
+smaller but measurable gains in real-world gaming performance. It also
+made the laptop noticeably quieter, both at idle and under load, as the
+fans no longer needed to work as hard to hold the same temperatures.
