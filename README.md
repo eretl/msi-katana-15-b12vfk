@@ -1,8 +1,10 @@
 # MSI Katana 15 B12VFK — Thermal Paste Replacement
 
-Repaste log for the MSI Katana 15 B12VFK, replacing the factory thermal
-compound with **Honeywell PTM7950** (phase-change pad) on the CPU and GPU
-dies, and **UPSIREN U6 PRO** thermal paste on the MOSFETs (VRM).
+Repaste log for the MSI Katana 15 B12VFK (**Intel Core i7-12650H** +
+**NVIDIA RTX 4060 Mobile**, 2x16GB DDR5-4800 CL40 Corsair `CMSX32GX5M2A4800C40`,
+2TB Samsung 970 EVO M.2 SSD), replacing the factory thermal compound with
+**Honeywell PTM7950** (phase-change pad) on the CPU and GPU dies, and
+**UPSIREN U6 PRO** thermal paste on the MOSFETs (VRM).
 
 > **Note:** alongside the repaste, this log also covers the [BIOS](#bios-customization)
 > and [MSI Center](#msi-center-configuration) tuning done on top of it
