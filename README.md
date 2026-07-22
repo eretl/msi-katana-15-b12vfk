@@ -98,6 +98,67 @@ Raw results captured in [`result_before_24,5C.3dmark-result`](result_before_24,5
 (before) and [`result_after_25,5C.3dmark-result`](result_after_25,5C.3dmark-result)
 (after).
 
+### Power limit comparison: 35W vs 200W (CPU)
+
+To see whether the 35W daily-driver CPU power limit (documented in
+[BIOS customization](#bios-customization)) was leaving meaningful
+performance on the table post-repaste, Power Limit 1/2 were temporarily
+raised to 200W in BIOS for a side-by-side comparison.
+
+**Cinebench 2026**
+
+| | 35W | 200W |
+|---|---|---|
+| CPU (Multi Core) | 2220 pts | 2654 pts (+19.6%) |
+| CPU (Single Thread) | 413 pts | 419 pts |
+| MP Ratio | 5.38x | 6.34x |
+
+**HWiNFO — CPU temps and power (per-run min/avg/max)**
+
+| | 35W | 200W |
+|---|---|---|
+| Core temp max | 78°C | 90°C |
+| Core temp avg | 56°C | 58°C |
+| CPU package max | 79°C | 89°C |
+| CPU package avg | 64°C | 67°C |
+| CPU power draw (max) | 42.3 W | 121.8 W |
+| PL1/PL2 limit set | 35.0 W | 200.0 W |
+
+Even with PL1/PL2 set to 200W, actual sustained draw peaked around 122W —
+the extra headroom isn't fully used, but it's enough to push core temps
+up to 90°C. No CPU thermal throttling ("Tepelné zkrácení jader" in
+HWiNFO) was recorded at either power limit during the Cinebench runs.
+
+**Counter-Strike 2 (dust2, in-game FPS)**
+
+| | 35W (repaste baseline) | 200W |
+|---|---|---|
+| Avg FPS | 365.6 | 368.3 |
+| 1% low FPS | 153.4 | 148.2 |
+
+Unlike Cinebench, the longer, sustained CS2 benchmark run did show very
+light thermal throttling at 200W: average FPS ticked up marginally
+(+0.7%), but the 1% low actually regressed slightly (-3.4%), suggesting
+the higher power draw starts to brush against the cooler's limits under
+sustained gaming load even though it doesn't show up in the short
+Cinebench run.
+
+**Verdict**
+
+At 200W the fans ran noticeably louder to dissipate the extra heat, for
+a ~20% Cinebench multi-core gain but essentially no real-world CS2
+benefit (marginally better average, worse 1% low). Given the noise and
+the light throttling creeping in under sustained load, 35W remains the
+better daily-driver setting — 200W is only worth reaching for in short,
+CPU-bound bursts rather than as a standing configuration.
+
+| 35W | 200W |
+|---|---|
+| ![Cinebench 2026, 35W power limit](cinebench_35W.png) | ![Cinebench 2026, 200W power limit](cinebench_200W.png) |
+| ![HWiNFO sensors, 35W power limit](hwinfo_35W.png) | ![HWiNFO sensors, 200W power limit](hwinfo_200W.png) |
+
+![CS2 VProf performance report, 200W power limit](cs2_200W.png)
+
 ## Files in this repo
 
 - `repaste.jpg` — bare board during the repaste.
@@ -108,6 +169,11 @@ Raw results captured in [`result_before_24,5C.3dmark-result`](result_before_24,5
 - `cs2_before.png`, `cs2_after.png` — CS2 VProf performance reports.
 - `result_before_24,5C.3dmark-result`, `result_after_25,5C.3dmark-result` —
   3DMark result files.
+- `cinebench_35W.png`, `cinebench_200W.png` — Cinebench 2026 scores at
+  each CPU power limit.
+- `hwinfo_35W.png`, `hwinfo_200W.png` — HWiNFO sensor snapshots at each
+  CPU power limit.
+- `cs2_200W.png` — CS2 VProf performance report at the 200W power limit.
 
 ## BIOS customization
 
