@@ -78,6 +78,8 @@ aggressively to keep up.
 
 ### Counter-Strike 2 (dust2 benchmark, in-game FPS)
 
+Tested on an external 240Hz 1080p monitor.
+
 | | Before | After |
 |---|---|---|
 | Avg FPS | 361.5 | 365.6 |
