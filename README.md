@@ -169,11 +169,6 @@ CPU-bound bursts rather than as a standing configuration.
 - `cs2_before.png`, `cs2_after.png` — CS2 VProf performance reports.
 - `result_before_24,5C.3dmark-result`, `result_after_25,5C.3dmark-result` —
   3DMark result files.
-- `cinebench_35W.png`, `cinebench_200W.png` — Cinebench 2026 scores at
-  each CPU power limit.
-- `hwinfo_35W.png`, `hwinfo_200W.png` — HWiNFO sensor snapshots at each
-  CPU power limit.
-- `cs2_200W.png` — CS2 VProf performance report at the 200W power limit.
 
 ## BIOS customization
 
@@ -210,11 +205,11 @@ With the hidden menus unlocked, the following settings were changed:
 Alongside the BIOS changes, MSI Center was set up as follows:
 
 - **User Scenario**: `Extreme Performance`
-- **GPU Switch**: `Discrete Graphics Mode`
+- **GPU Switch**: `MSHybrid Graphics Mode`
 - **Fan Speed**: `Advanced` custom fan curve (Fan 1 / Fan 2), tuned to ramp
   up sooner than the default `Auto` curve.
 
-![MSI Center — Features, User Scenario set to Extreme Performance with Discrete Graphics Mode](msi_center_settings.png)
+![MSI Center — Features, User Scenario set to Extreme Performance with MSHybrid Graphics Mode](msi_center_settings.png)
 
 ![MSI Center — Advanced Settings, custom Fan 1/Fan 2 speed curves](msi_center_fans.png)
 
